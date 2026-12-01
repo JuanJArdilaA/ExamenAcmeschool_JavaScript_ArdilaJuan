@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios - Acme School</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <acme-navbar activo="usuarios"></acme-navbar>
+
+  <main class="principal">
+    <div class="contenedor animar-entrada">
+      <h1 class="titulo-pagina">Gestion de usuarios</h1>
+      <p class="subtitulo-pagina">Modulo exclusivo para personal administrativo. Crea, edita, filtra y administra cuentas.</p>
+
+      <div class="panel-doble">
+        <!-- formulario principal -->
+        <section class="tarjeta">
+          <h2 id="tituloForm" class="tarjeta-titulo">Nuevo usuario</h2>
+          <div id="mensajeUsuario" class="alerta oculto" role="status" aria-live="polite"></div>
+
+          <form id="formUsuario" aria-labelledby="tituloForm" novalidate>
+            <div class="campo">
+              <label for="inputNombre">Nombre completo</label>
+              <input
+                type="text"
+                id="inputNombre"
+                name="nombre"
+                placeholder="Ej. Ana Maria Torres"
+                autocomplete="name"
+                aria-describedby="error-inputNombre"
+                required
+              >
+              <small id="error-inputNombre" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="inputDocumento">Numero de documento</label>
+              <input
+                type="text"
+                id="inputDocumento"
+                name="documento"
+                inputmode="numeric"
+                placeholder="Ej. 1098765432"
+                aria-describedby="error-inputDocumento"
+                required
+              >
+              <small id="error-inputDocumento" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="inputTelefono">Telefono</label>
+              <input
+                type="tel"
+                id="inputTelefono"
+                name="telefono"
+                inputmode="numeric"
+                autocomplete="tel"
+                placeholder="Ej. 3001234567"
+                aria-describedby="error-inputTelefono"
+                required
+              >
+              <small id="error-inputTelefono" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="inputCorreo">Correo electronico</label>
+              <input
+                type="email"
+                id="inputCorreo"
+                name="correo"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="ana@acmeschool.edu"
+                aria-describedby="error-inputCorreo"
+                required
+              >
+              <small id="error-inputCorreo" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="inputClave">Contrasena</label>
+              <input
+                type="password"
+                id="inputClave"
+                name="clave"
+                autocomplete="new-password"
+                placeholder="Minimo 6 caracteres sin espacios"
+                aria-describedby="error-inputClave"
+                required
+              >
+              <small id="error-inputClave" class="texto-error"></small>
+            </div>
+
+            <div class="fila-campos">
+              <div class="campo">
+                <label for="selectRol">Rol</label>
+                <select id="selectRol" name="rol">
+                  <option value="estudiante">Estudiante</option>
+                  <option value="docente">Docente</option>
+                  <option value="administrativo">Administrativo</option>
+                </select>
+              </div>
+
+              <div class="campo">
+                <label for="selectEstado">Estado</label>
+                <select id="selectEstado" name="estado">
+                  <option value="activo">Activo</option>
+                  <option value="inactivo">Inactivo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="acciones">
+              <button type="submit" id="btnGuardar" class="btn btn-primario">Guardar usuario</button>
+              <button type="button" id="btnCancelar" class="btn btn-secundario oculto">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- tabla de registros -->
+        <section class="tarjeta">
+          <div class="cabecera-seccion">
+            <h2 id="tituloListaUsuarios" class="tarjeta-titulo">Lista de usuarios</h2>
+          </div>
+
+          <search>
+            <div class="filtros">
+              <input
+                type="search"
+                id="inputBuscar"
+                class="entrada"
+                placeholder="Buscar por nombre, documento, telefono o correo"
+                aria-label="Buscar usuarios"
+              >
+              <select id="filtroRol" class="entrada" aria-label="Filtrar por rol">
+                <option value="">Todos los roles</option>
+                <option value="administrativo">Administrativo</option>
+                <option value="docente">Docente</option>
+                <option value="estudiante">Estudiante</option>
+              </select>
+              <select id="filtroEstado" class="entrada" aria-label="Filtrar por estado">
+                <option value="">Todos los estados</option>
+                <option value="activo">Activos</option>
+                <option value="inactivo">Inactivos</option>
+              </select>
+            </div>
+          </search>
+
+          <p id="contadorUsuarios" class="contador-registros"></p>
+
+          <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="tituloListaUsuarios">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Documento</th>
+                  <th>Telefono</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaUsuarios"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Acme School - Modulo de Usuarios</p>
+  </footer>
+
+  <script type="module" src="js/usuarios.js"></script>
+</body>
+</html>

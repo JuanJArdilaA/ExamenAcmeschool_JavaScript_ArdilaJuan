@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resultados - Acme School</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <acme-navbar activo="resultados"></acme-navbar>
+
+  <main class="principal">
+    <div class="contenedor animar-entrada">
+      <!-- encabezado del modulo -->
+      <div class="cabecera-seccion">
+        <div>
+          <h1 class="titulo-pagina">Panel de resultados</h1>
+          <p class="subtitulo-pagina">Consulta notas, metricas de desempeno, filtros y exportacion a CSV.</p>
+        </div>
+        <button type="button" id="btnExportarCsv" class="btn btn-dorado">Exportar CSV</button>
+      </div>
+
+      <div id="mensajeResultados" class="alerta oculto" role="status" aria-live="polite"></div>
+
+      <!-- metricas principales -->
+      <section class="grilla-metricas" aria-label="Resumen de metricas">
+        <article class="tarjeta-metrica">
+          <span class="metrica-titulo">Total de registros</span>
+          <strong id="metricaTotal" class="metrica-valor">0</strong>
+        </article>
+        <article class="tarjeta-metrica tarjeta-metrica-dorada">
+          <span class="metrica-titulo">Promedio general</span>
+          <strong id="metricaPromedio" class="metrica-valor">0%</strong>
+        </article>
+        <article class="tarjeta-metrica tarjeta-metrica-verde">
+          <span class="metrica-titulo">Tasa de aprobacion</span>
+          <strong id="metricaAprobacion" class="metrica-valor">0%</strong>
+        </article>
+        <article class="tarjeta-metrica">
+          <span class="metrica-titulo">Mejor puntaje</span>
+          <strong id="metricaMejor" class="metrica-valor">0%</strong>
+        </article>
+      </section>
+
+      <!-- tabla de registros -->
+      <section class="tarjeta">
+        <div class="cabecera-seccion">
+          <h2 id="tituloTablaResultados" class="tarjeta-titulo">Historial de evaluaciones</h2>
+        </div>
+
+        <!-- buscador y filtros -->
+        <search>
+          <div class="filtros">
+            <input
+              type="search"
+              id="inputBuscarResultado"
+              class="entrada"
+              placeholder="Buscar por estudiante o documento"
+              aria-label="Buscar resultados"
+            >
+            <select id="filtroExamen" class="entrada" aria-label="Filtrar por examen">
+              <option value="">Todos los examenes</option>
+            </select>
+            <select id="filtroEstadoResultado" class="entrada" aria-label="Filtrar por estado">
+              <option value="">Todos los estados</option>
+              <option value="aprobado">Aprobados</option>
+              <option value="reprobado">No aprobados</option>
+            </select>
+          </div>
+        </search>
+
+        <p id="contadorResultados" class="contador-registros"></p>
+
+        <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="tituloTablaResultados">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Estudiante</th>
+                <th>Documento</th>
+                <th>Examen</th>
+                <th>Materia</th>
+                <th>Intento</th>
+                <th>Puntaje</th>
+                <th>Porcentaje</th>
+                <th>Tiempo</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="tablaResultados"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Acme School - Modulo de Resultados</p>
+  </footer>
+
+  <script type="module" src="js/resultados.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examenes Publicos - Acme School</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <acme-navbar activo="resolver"></acme-navbar>
+
+  <main class="principal">
+    <div class="contenedor animar-entrada">
+      <!-- vista de catalogo publico -->
+      <section id="seccionCatalogo">
+        <div class="portada">
+          <h1>Catalogo Publico de Examenes</h1>
+          <p>Selecciona un examen disponible sin iniciar sesion. Tu avance se guarda automaticamente si recargas la pagina.</p>
+        </div>
+
+        <search>
+          <div class="filtros">
+            <input
+              type="search"
+              id="inputBuscar"
+              class="entrada"
+              placeholder="Buscar examen por titulo o materia"
+              aria-label="Buscar examenes"
+            >
+            <select id="filtroMateria" class="entrada" aria-label="Filtrar por materia">
+              <option value="">Todas las materias</option>
+            </select>
+          </div>
+        </search>
+
+        <div id="listaExamenes" class="grilla-examenes"></div>
+
+        <!-- historial reciente publico -->
+        <section class="tarjeta">
+          <div class="cabecera-seccion">
+            <h2 id="tituloRecientes" class="tarjeta-titulo">Resultados recientes</h2>
+          </div>
+
+          <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="tituloRecientes">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Estudiante</th>
+                  <th>Examen</th>
+                  <th>Intento</th>
+                  <th>Puntaje</th>
+                  <th>Porcentaje</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="tablaResultados"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- vista de resolucion del examen -->
+      <section id="seccionExamen" class="oculto">
+        <div id="avisoRecuperacion" class="alerta alerta-info oculto" role="status" aria-live="polite"></div>
+
+        <div class="tarjeta cabecera-examen">
+          <div>
+            <h1 id="tituloExamenActivo" class="titulo-pagina"></h1>
+            <p id="infoExamenActivo" class="subtitulo-pagina"></p>
+            <p id="infoIntentosActivo" class="contador-registros"></p>
+            <div class="barra-progreso" aria-hidden="true">
+              <div id="barraProgresoRelleno" class="barra-progreso-relleno"></div>
+            </div>
+            <p id="progresoPreguntas" class="texto-progreso"></p>
+          </div>
+          <acme-reloj id="relojExamen"></acme-reloj>
+        </div>
+
+        <div id="mensajeResolver" class="alerta alerta-error oculto" role="alert" aria-live="polite"></div>
+
+        <form id="formResolver" novalidate>
+          <div class="tarjeta">
+            <h2 class="tarjeta-titulo">Datos del estudiante</h2>
+            <div class="fila-campos">
+              <div class="campo">
+                <label for="inputEstudiante">Nombre completo</label>
+                <input
+                  type="text"
+                  id="inputEstudiante"
+                  name="estudiante"
+                  placeholder="Ej. Sofia Gomez"
+                  autocomplete="name"
+                  aria-describedby="error-inputEstudiante"
+                  required
+                >
+                <small id="error-inputEstudiante" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="inputDocumentoEstudiante">Numero de documento</label>
+                <input
+                  type="text"
+                  id="inputDocumentoEstudiante"
+                  name="documento"
+                  inputmode="numeric"
+                  placeholder="Ej. 1067890123"
+                  aria-describedby="error-inputDocumentoEstudiante"
+                  required
+                >
+                <small id="error-inputDocumentoEstudiante" class="texto-error"></small>
+              </div>
+            </div>
+          </div>
+
+          <div id="contenedorPreguntas" class="lista-preguntas panel-espacio"></div>
+
+          <div class="acciones">
+            <button type="submit" class="btn btn-primario">Finalizar examen</button>
+            <button type="button" id="btnCancelarExamen" class="btn btn-secundario">Cancelar examen</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- vista de resultado y revision -->
+      <section id="seccionResultado" class="oculto">
+        <div class="tarjeta">
+          <h1 class="titulo-pagina">Resultado del examen</h1>
+          <p id="resumenEstudiante" class="subtitulo-pagina"></p>
+          <div id="avisoResultado" class="alerta alerta-info oculto" role="status" aria-live="polite"></div>
+
+          <div class="resumen-nota">
+            <div class="dato-nota">
+              <span>Aciertos</span>
+              <strong id="resumenPuntaje">0 / 0</strong>
+            </div>
+            <div class="dato-nota">
+              <span>Porcentaje</span>
+              <strong id="resumenPorcentaje">0%</strong>
+            </div>
+            <div class="dato-nota">
+              <span>Estado</span>
+              <strong id="resumenEstado">-</strong>
+            </div>
+            <div class="dato-nota">
+              <span>Intento</span>
+              <strong id="resumenIntento">1</strong>
+            </div>
+          </div>
+
+          <div class="acciones">
+            <button type="button" id="btnVolverCatalogo" class="btn btn-primario">Volver al catalogo</button>
+            <button type="button" id="btnRepetirExamen" class="btn btn-secundario">Repetir examen</button>
+          </div>
+        </div>
+
+        <div id="detalleRespuestas" class="lista-preguntas panel-espacio"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Acme School - Modulo Publico de Examenes</p>
+  </footer>
+
+  <script type="module" src="js/resolver.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion de Examenes - Acme School</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <acme-navbar activo="examenes"></acme-navbar>
+
+  <main class="principal">
+    <div class="contenedor animar-entrada">
+      <h1 class="titulo-pagina">Gestion de examenes</h1>
+      <p class="subtitulo-pagina">Administra evaluaciones, tiempos, intentos permitidos, estado de publicacion y banco de preguntas.</p>
+
+      <div class="panel-doble">
+        <!-- formulario principal -->
+        <section class="tarjeta">
+          <h2 id="tituloFormExamen" class="tarjeta-titulo">Nuevo examen</h2>
+          <div id="mensajeExamen" class="alerta oculto" role="status" aria-live="polite"></div>
+
+          <form id="formExamen" aria-labelledby="tituloFormExamen" novalidate>
+            <div class="campo">
+              <label for="inputTitulo">Titulo del examen</label>
+              <input
+                type="text"
+                id="inputTitulo"
+                name="titulo"
+                placeholder="Ej. Logica de Programacion"
+                aria-describedby="error-inputTitulo"
+                required
+              >
+              <small id="error-inputTitulo" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="inputMateria">Materia</label>
+              <input
+                type="text"
+                id="inputMateria"
+                name="materia"
+                placeholder="Ej. Programacion"
+                aria-describedby="error-inputMateria"
+                required
+              >
+              <small id="error-inputMateria" class="texto-error"></small>
+            </div>
+
+            <div class="fila-campos">
+              <div class="campo">
+                <label for="inputTiempo">Tiempo (minutos)</label>
+                <input
+                  type="text"
+                  id="inputTiempo"
+                  name="tiempo"
+                  inputmode="numeric"
+                  value="5"
+                  aria-describedby="error-inputTiempo"
+                  required
+                >
+                <small id="error-inputTiempo" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="inputIntentos">Intentos permitidos</label>
+                <input
+                  type="text"
+                  id="inputIntentos"
+                  name="intentos"
+                  inputmode="numeric"
+                  value="3"
+                  aria-describedby="error-inputIntentos"
+                  required
+                >
+                <small id="error-inputIntentos" class="texto-error"></small>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="inputDescripcion">Descripcion</label>
+              <textarea
+                id="inputDescripcion"
+                name="descripcion"
+                placeholder="Resumen corto del contenido del examen"
+                aria-describedby="error-inputDescripcion"
+                required
+              ></textarea>
+              <small id="error-inputDescripcion" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="selectEstadoExamen">Estado en catalogo</label>
+              <select id="selectEstadoExamen" name="estado">
+                <option value="activo">Publicado</option>
+                <option value="inactivo">Oculto</option>
+              </select>
+            </div>
+
+            <div class="acciones">
+              <button type="submit" id="btnGuardarExamen" class="btn btn-primario">Guardar examen</button>
+              <button type="button" id="btnCancelarExamen" class="btn btn-secundario oculto">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- tabla de registros -->
+        <section class="tarjeta">
+          <div class="cabecera-seccion">
+            <h2 id="tituloListaExamenes" class="tarjeta-titulo">Examenes creados</h2>
+          </div>
+
+          <search>
+            <div class="filtros">
+              <input
+                type="search"
+                id="inputBuscarExamen"
+                class="entrada"
+                placeholder="Buscar por titulo o materia"
+                aria-label="Buscar examenes"
+              >
+              <select id="filtroEstadoExamen" class="entrada" aria-label="Filtrar por estado">
+                <option value="">Todos los estados</option>
+                <option value="activo">Publicados</option>
+                <option value="inactivo">Ocultos</option>
+              </select>
+            </div>
+          </search>
+
+          <p id="contadorExamenes" class="contador-registros"></p>
+
+          <div class="tabla-contenedor" tabindex="0" role="region" aria-labelledby="tituloListaExamenes">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Titulo</th>
+                  <th>Materia</th>
+                  <th>Tiempo</th>
+                  <th>Intentos</th>
+                  <th>Preguntas</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaExamenes"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- preguntas del examen seleccionado -->
+      <section id="seccionPreguntas" class="tarjeta panel-espacio oculto">
+        <div class="cabecera-seccion">
+          <h2 id="tituloPreguntas" class="tarjeta-titulo">Preguntas del examen</h2>
+          <button type="button" id="btnCerrarPreguntas" class="btn btn-secundario btn-pequeno">Cerrar preguntas</button>
+        </div>
+
+        <div class="panel-doble">
+          <div>
+            <h3 id="tituloFormPregunta" class="tarjeta-titulo">Nueva pregunta</h3>
+            <div id="mensajePregunta" class="alerta oculto" role="status" aria-live="polite"></div>
+
+            <form id="formPregunta" aria-labelledby="tituloFormPregunta" novalidate>
+              <div class="campo">
+                <label for="inputEnunciado">Enunciado</label>
+                <textarea
+                  id="inputEnunciado"
+                  name="enunciado"
+                  placeholder="Escribe aqui la pregunta"
+                  aria-describedby="error-inputEnunciado"
+                  required
+                ></textarea>
+                <small id="error-inputEnunciado" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="opcion0">Opcion A</label>
+                <input type="text" id="opcion0" name="opcion0" placeholder="Primera opcion" aria-describedby="error-opcion0" required>
+                <small id="error-opcion0" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="opcion1">Opcion B</label>
+                <input type="text" id="opcion1" name="opcion1" placeholder="Segunda opcion" aria-describedby="error-opcion1" required>
+                <small id="error-opcion1" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="opcion2">Opcion C</label>
+                <input type="text" id="opcion2" name="opcion2" placeholder="Tercera opcion" aria-describedby="error-opcion2" required>
+                <small id="error-opcion2" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="opcion3">Opcion D</label>
+                <input type="text" id="opcion3" name="opcion3" placeholder="Cuarta opcion" aria-describedby="error-opcion3" required>
+                <small id="error-opcion3" class="texto-error"></small>
+              </div>
+
+              <div class="campo">
+                <label for="selectCorrecta">Respuesta correcta</label>
+                <select id="selectCorrecta" name="correcta">
+                  <option value="0">Opcion A</option>
+                  <option value="1">Opcion B</option>
+                  <option value="2">Opcion C</option>
+                  <option value="3">Opcion D</option>
+                </select>
+              </div>
+
+              <div class="acciones">
+                <button type="submit" id="btnGuardarPregunta" class="btn btn-primario">Agregar pregunta</button>
+                <button type="button" id="btnCancelarPregunta" class="btn btn-secundario oculto">Cancelar</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <h3 class="tarjeta-titulo">Lista de preguntas</h3>
+            <div id="listaPreguntas"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Acme School - Modulo de Examenes</p>
+  </footer>
+
+  <script type="module" src="js/examenes.js"></script>
+</body>
+</html>

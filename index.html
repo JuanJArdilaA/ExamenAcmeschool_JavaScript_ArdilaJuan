@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acme School - Ingreso a la Plataforma</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <acme-navbar activo="login"></acme-navbar>
+
+  <main class="principal">
+    <div class="contenedor">
+      <div class="panel-login animar-entrada">
+        <!-- acceso directo para estudiantes -->
+        <section class="caja-acceso-publico">
+          <div>
+            <span class="etiqueta etiqueta-dorada">Plataforma Academica</span>
+            <h1 class="panel-espacio">Bienvenido a Acme School</h1>
+            <p>Evalua tus conocimientos en linea sin crear cuenta o ingresa con tu rol institucional para administrar usuarios, examenes y resultados.</p>
+            <ul class="lista-ventajas">
+              <li>Catalogo publico de examenes por materia sin iniciar sesion</li>
+              <li>Reloj en cuenta regresiva con envio automatico al terminar</li>
+              <li>Autoguardado de respuestas si recargas la pagina</li>
+              <li>Revision detallada de aciertos e historial de notas</li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="resolver.html" class="btn btn-dorado btn-ancho">Presentar examenes publicos</a>
+          </div>
+        </section>
+
+        <!-- formulario de ingreso a modulos privados -->
+        <section class="tarjeta">
+          <h2 id="tituloLogin" class="titulo-pagina">Iniciar sesion</h2>
+          <p class="subtitulo-pagina">Acceso para personal administrativo y docentes.</p>
+
+          <div id="mensajeError" class="alerta alerta-error oculto" role="alert" aria-live="polite"></div>
+
+          <form id="formLogin" aria-labelledby="tituloLogin" novalidate>
+            <div class="campo">
+              <label for="inputCorreo">Correo electronico</label>
+              <input
+                type="email"
+                id="inputCorreo"
+                name="correo"
+                placeholder="correo@acmeschool.edu"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="error-inputCorreo"
+                required
+              >
+              <small id="error-inputCorreo" class="texto-error"></small>
+            </div>
+
+            <div class="campo">
+              <label for="inputClave">Contrasena</label>
+              <div class="caja-clave">
+                <input
+                  type="password"
+                  id="inputClave"
+                  name="clave"
+                  placeholder="Ingresa tu contrasena"
+                  autocomplete="current-password"
+                  aria-describedby="error-inputClave"
+                  required
+                >
+                <button
+                  type="button"
+                  id="btnVerClave"
+                  class="btn btn-secundario btn-pequeno"
+                  aria-pressed="false"
+                >Ver</button>
+              </div>
+              <small id="error-inputClave" class="texto-error"></small>
+            </div>
+
+            <div class="acciones">
+              <button type="submit" class="btn btn-primario btn-ancho">Ingresar al panel</button>
+            </div>
+          </form>
+
+          <div class="login-ayuda">
+            <p><strong>Cuentas de prueba:</strong></p>
+            <p>Administrativo: admin@acmeschool.edu / admin123</p>
+            <p>Docente: docente@acmeschool.edu / docente123</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Acme School - Plataforma de Evaluaciones Academicas</p>
+  </footer>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
