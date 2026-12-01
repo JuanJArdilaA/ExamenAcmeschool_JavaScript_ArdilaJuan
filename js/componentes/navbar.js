@@ -31,6 +31,7 @@ class AcmeNavbar extends HTMLElement {
 
       if (sesion.rol === "administrativo" || sesion.rol === "docente") {
         this.agregarEnlace(nav, "examenes.html", "Gestionar examenes", activo === "examenes");
+        this.agregarEnlace(nav, "materias.html", "Gestionar materias", activo === "materias");
         this.agregarEnlace(nav, "resultados.html", "Resultados", activo === "resultados");
       }
 
